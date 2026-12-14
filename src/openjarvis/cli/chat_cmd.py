@@ -117,6 +117,13 @@ def _read_input(prompt: str = "You> ") -> Optional[str]:
     default=False,
     help="Enable voice I/O: mic input with silence detection + TTS response playback.",
 )
+@click.option(
+    "--yes",
+    "auto_approve",
+    is_flag=True,
+    default=False,
+    help="Auto-approve confirmation prompts. Use only in a trusted environment.",
+)
 @runtime_cli_options
 def chat(
     engine_key: str | None,
@@ -127,6 +134,7 @@ def chat(
     system_prompt: str | None,
     persona_name: str | None,
     voice_mode: bool,
+    auto_approve: bool,
     num_ctx: int | None,
     num_gpu: int | None,
     skip_runtime_panel: bool,
@@ -282,6 +290,27 @@ def chat(
                     kwargs["max_turns"] = config.agent.max_turns
 
                     def _confirm(prompt: str) -> bool:
+                        if auto_approve:
+                            console.print(
+                                "[yellow]Auto-approved:[/yellow] "
+                                f"{_safe_rich_label(prompt)}"
+                            )
+                            return True
+                        if voice_mode and voice_session is not None:
+                            speak(f"{prompt}. Do you approve?", console, voice_session)
+                            response = read_voice_input(console, voice_session)
+                            if response is VOICE_EXIT:
+                                return False
+                            if isinstance(response, str):
+                                answer = response.strip().lower()
+                                return answer in {
+                                    "yes",
+                                    "y",
+                                    "approve",
+                                    "si",
+                                    "sí",
+                                    "confirm",
+                                }
                         console.print(
                             f"[yellow]Confirm:[/yellow] {prompt} [y/N] ",
                             end="",

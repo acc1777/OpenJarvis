@@ -71,6 +71,7 @@ from the [latest release](https://github.com/open-jarvis/OpenJarvis/releases/lat
 
 | Preset | What it does |
 |---|---|
+| `autonomous-linux` | Voice-controlled local desktop and web assistant with persistent memory |
 | `morning-digest-mac` / `morning-digest-linux` / `morning-digest-minimal` | Spoken daily briefing from email, calendar, health, news |
 | `deep-research` | Multi-hop research across indexed docs with citations |
 | `code-assistant` | Agent with code execution, file I/O, and shell access |
