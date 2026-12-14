@@ -1,0 +1,75 @@
+# Autonomous Linux Assistant
+# Enables local memory, desktop automation, web automation, and voice use.
+#
+# Start:
+#   jarvis init --preset autonomous-linux --force
+#   jarvis chat --voice
+#
+# Review destructive actions with voice or terminal confirmation:
+#   jarvis chat --voice
+# Optional unattended mode (only in a trusted, isolated environment):
+#   jarvis chat --voice --yes
+
+[engine]
+default = "ollama"
+
+[engine.ollama]
+host = "http://localhost:11434"
+
+[intelligence]
+default_model = "qwen3.5:9b"
+
+[agent]
+default_agent = "operative"
+max_turns = 20
+context_from_memory = true
+system_prompt = """
+You are a local personal desktop and internet assistant.
+Use tools to complete the user's request, keep useful facts in memory,
+and preserve progress across turns.
+Before deleting files, publishing content, sending messages, spending money,
+or changing account/security settings, explain the exact impact and wait for
+explicit approval. Never expose credentials or secrets.
+"""
+
+[tools]
+enabled = [
+    "shell_exec",
+    "file_read",
+    "file_write",
+    "apply_patch",
+    "code_interpreter",
+    "git_status",
+    "git_diff",
+    "git_commit",
+    "git_log",
+    "browser_navigate",
+    "browser_click",
+    "browser_type",
+    "browser_extract",
+    "browser_axtree",
+    "browser_screenshot",
+    "web_search",
+    "http_request",
+    "digest_collect",
+    "text_to_speech",
+    "memory_store",
+    "memory_search",
+    "think",
+    "calculator",
+]
+
+[memory]
+enabled = true
+backend = "local"
+extraction_model = ""
+max_facts = 1000
+
+[tools.storage]
+default_backend = "sqlite"
+
+[speech]
+backend = "auto"
+tts_backend = "kokoro"
+voice_id = "am_michael"
+voice_speed = 1.1

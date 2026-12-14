@@ -281,6 +281,7 @@ def _do_download(engine: str, model: str, spec, console: Console) -> None:
             "morning-digest-minimal",
             "deep-research",
             "code-assistant",
+            "autonomous-linux",
             "scheduled-monitor",
             "chat-simple",
         ],
